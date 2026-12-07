@@ -1,0 +1,36 @@
+name: Bug report
+description: The contract does something other than what the README or tests say
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this could lose or misdirect funds, stop and follow SECURITY.md instead of filing here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you called, with which arguments and ledger state, and what came back.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: A failing test is best. Otherwise the exact sequence of calls.
+      render: rust
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`
+    validations:
+      required: true

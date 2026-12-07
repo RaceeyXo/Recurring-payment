@@ -1,0 +1,50 @@
+name: Task or feature
+description: A scoped piece of work someone can pick up and finish in under a week
+labels: []
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why this matters. What is wrong or missing today, and who it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: What needs to change
+      description: The behaviour wanted. Name the functions, errors, events or files involved.
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Suggested approach
+      description: A starting point, not a prescription. Leave blank if open.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checkable statements. A reviewer should be able to tick each one.
+      placeholder: |
+        - [ ] ...
+        - [ ] Tests cover the new behaviour and its failure paths
+        - [ ] fmt, clippy, test and wasm build pass
+        - [ ] README updated if the interface changed
+    validations:
+      required: true
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: Complexity
+      description: Trivial is one small bounded change. Medium touches several parts. High is new design or an integration.
+      options:
+        - Trivial
+        - Medium
+        - High
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Contributors: comment to ask for assignment before starting, and put `Closes #<this issue>` in the pull request.
