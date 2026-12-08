@@ -1,4 +1,7 @@
 #![no_std]
+// `create` takes eight arguments. The lint also fires on client code that
+// `#[contractimpl]` generates from it, which a function-level allow cannot reach.
+#![allow(clippy::too_many_arguments)]
 //! Recurring payments on Soroban.
 //!
 //! A subscriber approves this contract to spend a capped amount of a token,
@@ -53,7 +56,6 @@ impl RecurringPayments {
     /// Create a subscription and approve this contract to spend up to
     /// `allowance` of `token` from the subscriber until
     /// `allowance_expiration_ledger`. Returns the subscription id.
-    #[allow(clippy::too_many_arguments)]
     pub fn create(
         env: Env,
         subscriber: Address,
