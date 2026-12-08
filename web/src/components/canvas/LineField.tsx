@@ -45,7 +45,19 @@ const lightField = makeLineField("light");
 
 const darkField = makeLineField("dark");
 
-export function LineField({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function LineField({
+  tone = "light",
+  className = "",
+}: {
+  tone?: "light" | "dark";
+  className?: string;
+}) {
   const ref = useCanvas(tone === "light" ? lightField : darkField);
-  return <canvas ref={ref} className="canvas-fill line-field" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      className={`pointer-events-none absolute inset-0 size-full ${className}`}
+      aria-hidden="true"
+    />
+  );
 }

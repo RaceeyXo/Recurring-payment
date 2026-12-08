@@ -59,5 +59,5 @@ const drawDust: Draw = (ctx, w, h, t) => {
 
 export function DustRing() {
   const ref = useCanvas(drawDust);
-  return <canvas ref={ref} className="canvas-fill" aria-hidden="true" />;
+  return <canvas ref={ref} className="pointer-events-none absolute inset-0 size-full" aria-hidden="true" />;
 }

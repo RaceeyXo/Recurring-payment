@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, hero } from "@/content/site";
-import "@/styles/globals.css";
+import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   title: `${brand.name} | ${brand.tagline}`,

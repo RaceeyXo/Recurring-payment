@@ -1,21 +1,26 @@
-import * as c from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { Accordion } from "@/components/ui/Accordion";
-import { Icon } from "@/components/ui/Icon";
+import { Section } from "@/components/ui/Layout";
+import { Sticker } from "@/components/ui/Sticker";
+import { bigLede, hugeHeading } from "@/components/ui/Typography";
+import { limits } from "@/content/site";
 
+/** Known limitations: heading on the left, accordion on the right. */
 export function Limits() {
   return (
-    <section className="limits ruled-top" id="limits">
-      <Reveal className="limits-head">
-        <span className="sticker s1 limits-sticker">
-          <Icon name="alert" size={24} />
-        </span>
-        <h2 className="huge">{c.limits.title}</h2>
-        <p className="feature-lede">{c.limits.lede}</p>
+    <Section
+      id="limits"
+      rule="top"
+      className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-16 max-nav:grid-cols-1"
+    >
+      <Reveal className="group">
+        <Sticker icon="alert" tone={1} />
+        <h2 className={`${hugeHeading} mt-[22px] text-[clamp(36px,4.2vw,56px)]`}>{limits.title}</h2>
+        <p className={`${bigLede} mt-3.5 max-w-[24ch]`}>{limits.lede}</p>
       </Reveal>
       <Reveal delay={100}>
-        <Accordion items={c.limits.items} />
+        <Accordion items={limits.items} />
       </Reveal>
-    </section>
+    </Section>
   );
 }

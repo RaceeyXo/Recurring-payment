@@ -1,11 +1,11 @@
-import * as c from "@/content/site";
 import { WindowSchedule } from "@/components/mocks/WindowSchedule";
-import { Feature } from "@/components/sections/Feature";
+import { featureMerchant } from "@/content/site";
+import { bleedWindow, Feature } from "./Feature";
 
 export function FeatureMerchant() {
   return (
-    <Feature tone="violet" icon="arrows" {...c.featureMerchant}>
-      <WindowSchedule />
+    <Feature tone="violet" icon="arrows" {...featureMerchant}>
+      <WindowSchedule chrome={bleedWindow} />
     </Feature>
   );
 }

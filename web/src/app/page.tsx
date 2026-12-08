@@ -24,9 +24,10 @@ import {
   UseCases,
   Values,
 } from "@/components/sections";
+import { Sheet } from "@/components/ui/Layout";
 
-// The page is a dark frame holding two white "sheets" with a dark interlude
-// between them, then a dark closing section and footer.
+// A dark frame holding two white sheets with a dark interlude between them,
+// then a dark closing section and the footer.
 export default function HomePage() {
   return (
     <>
@@ -34,7 +35,7 @@ export default function HomePage() {
       <Header />
       <main>
         <Hero />
-        <div className="sheet">
+        <Sheet>
           <Values />
           <Intro />
           <Showcase />
@@ -42,9 +43,9 @@ export default function HomePage() {
           <Stats />
           <FeatureSubscriber />
           <Band />
-        </div>
+        </Sheet>
         <Interlude />
-        <div className="sheet">
+        <Sheet>
           <FeatureMerchant />
           <Calls />
           <Tiles />
@@ -55,7 +56,7 @@ export default function HomePage() {
           <Keeper />
           <Limits />
           <Roadmap />
-        </div>
+        </Sheet>
         <Finale />
       </main>
       <Footer />

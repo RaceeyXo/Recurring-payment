@@ -35,7 +35,7 @@ export function CountUp({ value, from = 9 }: { value: number; from?: number }) {
     };
   }, [value, from]);
   return (
-    <span ref={ref} className="tabular">
+    <span ref={ref} className="tabular-nums">
       {shown}
     </span>
   );
