@@ -1,0 +1,217 @@
+/* Finale + footer */
+.finale {
+  color: #fff;
+  text-align: center;
+}
+.finale-inner {
+  display: grid;
+  justify-items: center;
+  padding: 104px 24px 120px;
+}
+.finale-mark {
+  display: grid;
+  border-radius: 24px;
+  animation: bob 7s ease-in-out infinite;
+  filter: drop-shadow(0 18px 40px rgb(91 75 255 / 0.5));
+}
+.finale h2 {
+  margin-top: 26px;
+  font-size: clamp(48px, 7vw, 92px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.finale p {
+  margin-top: 18px;
+  font-size: 19px;
+}
+.footer {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+.footer-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  border-block: 1px dashed var(--ink-line);
+}
+.footer-grid > * {
+  padding: 26px 22px 40px;
+}
+.footer-grid > .logo {
+  align-self: start;
+}
+.footer-col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  border-left: 1px dashed var(--ink-line);
+}
+.footer-col h3 {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #717a94;
+}
+.footer-col a {
+  width: fit-content;
+  font-size: 15px;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.3s var(--ease);
+}
+.footer-col a:hover {
+  background-size: 100% 1px;
+}
+.ext {
+  margin-left: 4px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.footer-legal {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 26px 24px 30px;
+  font-size: 13px;
+  color: #a1abbd;
+}
+.footer-legal p {
+  max-width: 96ch;
+}
+.footer-legal a:hover {
+  color: #fff;
+}
+.footer-shapes .fs {
+  position: absolute;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  animation: bob 9s ease-in-out infinite;
+}
+.fs0 {
+  left: 2%;
+  top: 30%;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+}
+.fs1 {
+  left: 18%;
+  top: 8%;
+  width: 110px;
+  height: 110px;
+  border-radius: 46% 54% 60% 40%;
+  animation-delay: -2s;
+}
+.fs2 {
+  left: 34%;
+  top: 46%;
+  width: 120px;
+  height: 100px;
+  border-radius: 28px;
+  rotate: -18deg;
+  animation-delay: -4s;
+}
+.fs3 {
+  left: 50%;
+  top: 14%;
+  width: 96px;
+  height: 120px;
+  border-radius: 50% 50% 46% 54% / 60% 60% 40% 40%;
+  animation-delay: -1s;
+}
+.fs4 {
+  left: 64%;
+  top: 52%;
+  width: 110px;
+  height: 110px;
+  border-radius: 30px;
+  rotate: 16deg;
+  animation-delay: -3s;
+}
+.fs5 {
+  left: 78%;
+  top: 6%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border-style: dashed;
+  animation-delay: -5s;
+}
+.fs6 {
+  left: 90%;
+  top: 48%;
+  width: 120px;
+  height: 120px;
+  border-radius: 60% 40% 50% 50%;
+  animation-delay: -6s;
+}
+.footer-shapes .fs7,
+.footer-shapes .fs8 {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 0.05);
+}
+.fs7 {
+  left: 10%;
+  top: 68%;
+  width: 60%;
+  height: 0;
+  border-width: 1px 0 0;
+  border-style: dashed;
+  rotate: -4deg;
+  animation: none;
+}
+.fs8 {
+  left: 40%;
+  top: 30%;
+  width: 50%;
+  height: 0;
+  border-width: 1px 0 0;
+  border-style: dashed;
+  rotate: 7deg;
+  animation: none;
+}
+
+/* Notice toast */
+.notice {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  width: min(420px, calc(100vw - 40px));
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-2);
+  font-size: 15px;
+  color: #5d6068;
+  animation: toast 0.5s var(--ease);
+}
+.notice div {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* 404 */
+.lost {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 72px);
+}
+.lost-copy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.lost-copy h1 {
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+.lost-copy .btn {
+  margin-top: 12px;
+}

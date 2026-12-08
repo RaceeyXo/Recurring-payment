@@ -1,0 +1,105 @@
+/* Hero */
+
+.hero {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+}
+.hero .line-field {
+  opacity: 0.9;
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
+}
+.hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 72px 0 96px 64px;
+}
+.hero h1 {
+  font-size: clamp(40px, 5.7vw, 84px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.hero h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.hero-lede {
+  max-width: 30ch;
+  margin-top: 28px;
+  font-size: clamp(20px, 2vw, 27px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 34px;
+  padding: 8px;
+  border: 1px dashed rgb(255 255 255 / 0.22);
+  border-radius: 20px;
+}
+.hero-note {
+  margin-top: 22px;
+  color: #c9c3ff;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+.release {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.9);
+}
+.release svg {
+  opacity: 0.5;
+  transition: transform 0.25s var(--ease);
+}
+.release:hover svg {
+  transform: translateX(4px);
+}
+.release-tag {
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(90deg, var(--iris), var(--coral), var(--amber), var(--iris));
+  background-size: 200% 100%;
+  animation: gradient 5s linear infinite;
+}
+
+.devices {
+  position: relative;
+  min-height: 560px;
+}
+.laptop {
+  position: absolute;
+  top: 24px;
+  left: 90px;
+  width: 760px;
+  padding: 10px 10px 0;
+  border-radius: 22px 22px 0 0;
+  background: #1c2338;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+}
+.laptop .window {
+  border-radius: 14px 14px 0 0;
+  box-shadow: none;
+}
+.devices-phone {
+  position: absolute;
+  left: 0;
+  top: 150px;
+  z-index: 2;
+}
