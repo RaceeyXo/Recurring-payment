@@ -19,7 +19,7 @@ credited in the release notes unless you ask otherwise.
 
 ## In scope
 
-- `contracts/recurring-payments`
+- `contracts`
 
 The limitations listed in the README are already known and tracked in
 `docs/ROADMAP.md`; they do not need a private report.

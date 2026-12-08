@@ -32,7 +32,7 @@ before building on it.
 ## Repository layout
 
 ```
-contracts/recurring-payments/   the Soroban contract and its unit tests
+contracts/                      the Soroban contract and its unit tests
 docs/                           roadmap
 web/                            landing page (Next.js + Tailwind), see web/README.md
 .github/                        CI workflow, issue and pull request templates
