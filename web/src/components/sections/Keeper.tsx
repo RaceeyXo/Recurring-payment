@@ -1,17 +1,19 @@
-import * as c from "@/content/site";
 import { TiltedScreens } from "@/components/mocks/TiltedScreens";
-import { Feature } from "@/components/sections/Feature";
 import { Button } from "@/components/ui/Button";
+import { keeper } from "@/content/site";
+import { Feature } from "./Feature";
 
 export function Keeper() {
   return (
     <Feature
       tone="teal"
       icon="clock"
-      {...c.keeper}
+      tag={keeper.tag}
+      title={keeper.title}
+      lede={keeper.lede}
       action={
-        <Button href={c.keeper.cta.href} variant="primary">
-          {c.keeper.cta.label}
+        <Button href={keeper.cta.href} variant="primary">
+          {keeper.cta.label}
         </Button>
       }
     >

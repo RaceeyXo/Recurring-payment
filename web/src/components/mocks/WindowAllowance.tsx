@@ -1,50 +1,55 @@
-import { AppWindow } from "@/components/mocks/AppWindow";
-import { Rail } from "@/components/mocks/Rail";
+import { AppWindow, Pane, PaneFigure, Rail } from "./AppWindow";
+import { Avatar, stateText } from "./parts";
 
-export function WindowAllowance() {
+const payments = ["Period 3", "Period 2", "Period 1"];
+
+const sideLabel = "text-muted";
+const sideValue = "mb-3 text-[17px]";
+
+/** App window showing how much of an allowance has been used. */
+export function WindowAllowance({ chrome }: { chrome?: string }) {
   return (
-    <AppWindow title="Allowance" label="Example app window showing how much of an allowance has been used">
+    <AppWindow
+      title="Allowance"
+      chrome={chrome}
+      label="Example app window showing how much of an allowance has been used"
+    >
       <Rail />
-      <div className="pane">
-        <div className="pane-head">
-          <small>Remaining of cap</small>
-          <strong>
-            90 <em>USDC</em>
-          </strong>
+      <Pane>
+        <PaneFigure caption="Remaining of cap">
+          90 <em className="text-[13px] not-italic text-muted">USDC</em>
+        </PaneFigure>
+        <div className="h-2.5 overflow-hidden rounded-full bg-[#eceef3]" aria-hidden="true">
+          <span className="meter-fill block h-full w-1/4 origin-left rounded-[inherit] bg-linear-to-r from-iris to-[#9a8cff]" />
         </div>
-        <div className="meter" aria-hidden="true">
-          <span />
-        </div>
-        <div className="meter-legend">
+        <div className="-mt-2 flex justify-between text-[11px] text-muted">
           <span>30 used</span>
           <span>120 approved</span>
         </div>
-        <ul className="list">
-          {[
-            ["Example Studio", "10 USDC", "Period 3"],
-            ["Example Studio", "10 USDC", "Period 2"],
-            ["Example Studio", "10 USDC", "Period 1"],
-          ].map(([name, amount, period]) => (
-            <li key={period}>
-              <span className="avatar a1">E</span>
-              <span className="list-main">
-                <b>{name}</b>
-                <small>{period}</small>
+        <ul className="grid gap-0.5">
+          {payments.map((period) => (
+            <li key={period} className="flex items-center gap-2.5 rounded-[10px] p-2 first:bg-[#f4f5f9]">
+              <Avatar letter="E" />
+              <span className="grid leading-[1.2]">
+                <b>Example Studio</b>
+                <small className="text-muted">{period}</small>
               </span>
-              <span className="list-amount">{amount}</span>
+              <span className="ml-auto font-semibold">10 USDC</span>
             </li>
           ))}
         </ul>
-      </div>
-      <div className="pane pane-side">
-        <small>Expires at ledger</small>
-        <strong className="mono">1 204 000</strong>
-        <small>Token</small>
-        <strong>USDC</strong>
-        <small>Status</small>
-        <strong className="state ok">Active</strong>
-        <span className="pane-cancel">cancel()</span>
-      </div>
+      </Pane>
+      <Pane variant="side">
+        <small className={sideLabel}>Expires at ledger</small>
+        <strong className={`${sideValue} font-mono tracking-[-0.02em]`}>1 204 000</strong>
+        <small className={sideLabel}>Token</small>
+        <strong className={sideValue}>USDC</strong>
+        <small className={sideLabel}>Status</small>
+        <strong className={`${sideValue} ${stateText.ok}`}>Active</strong>
+        <span className="mt-auto self-start rounded-[9px] border border-[#f3c5c0] px-3 py-1.5 font-mono text-xs text-[#c9463a]">
+          cancel()
+        </span>
+      </Pane>
     </AppWindow>
   );
 }

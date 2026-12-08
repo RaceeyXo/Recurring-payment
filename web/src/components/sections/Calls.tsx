@@ -1,30 +1,39 @@
-import * as c from "@/content/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { Blob } from "@/components/ui/Blob";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { Frame, Section } from "@/components/ui/Layout";
+import { heading } from "@/components/ui/Typography";
+import { calls } from "@/content/site";
 
+/** The three state-changing calls as tinted cards inside a dashed frame. */
 export function Calls() {
   return (
-    <section className="calls">
-      <Reveal className="center-head">
-        <h2>{c.calls.title}</h2>
+    <Section>
+      <Reveal className="mb-14 text-center">
+        <h2 className={heading}>{calls.title}</h2>
       </Reveal>
-      <div className="frame frame-cards">
-        {c.calls.items.map((item, i) => (
-          <Reveal key={item.title} delay={i * 100} className={`call tone-${item.tone}`}>
-            <span className="call-lines" aria-hidden="true" />
-            <Blob variant={i + 1}>
-              <Icon name={item.icon} size={26} />
-            </Blob>
-            <h3 className="mono">{item.title}()</h3>
-            <p>{item.body}</p>
-            <Button href={item.cta.href} size="sm">
-              {item.cta.label}
-            </Button>
+      <Frame className="grid grid-cols-3 gap-[22px] max-tab:grid-cols-1">
+        {calls.items.map((item, i) => (
+          <Reveal
+            key={item.title}
+            delay={i * 100}
+            className={`tone-${item.tone} tone-surface group relative overflow-hidden px-6 py-9 text-center`}
+          >
+            <span className="tone-lines" aria-hidden="true" />
+            <div className="relative grid justify-items-center gap-2">
+              <Blob variant={i + 1}>
+                <Icon name={item.icon} size={26} />
+              </Blob>
+              <h3 className="mt-2.5 font-mono text-xl font-medium tracking-[-0.02em]">{item.title}()</h3>
+              <p className="mb-3 max-w-[24ch] text-muted">{item.body}</p>
+              <Button href={item.cta.href} size="sm">
+                {item.cta.label}
+              </Button>
+            </div>
           </Reveal>
         ))}
-      </div>
-    </section>
+      </Frame>
+    </Section>
   );
 }
